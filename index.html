@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2a">
+  <meta name="description" content="تحدي TA7ADY — منصة ألعاب وتحديات عربية مجانية تعمل مباشرة في المتصفح، مع ألعاب ذكاء وذاكرة وسرعة وأسئلة.">
+  <meta property="og:title" content="تحدي | TA7ADY — العبها على مزاجك">
+  <meta property="og:description" content="ألعاب وتحديات عربية ممتعة، بدون تسجيل وبدون تحميل.">
+  <meta property="og:type" content="website">
+  <title>تحدي | TA7ADY — العبها على مزاجك</title>
+  <meta name="google-adsense-account" content="ca-pub-4171588641541311">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4171588641541311" crossorigin="anonymous"></script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="تحدي - الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 44 44"><rect x="3" y="3" width="38" height="38" rx="13" fill="currentColor" opacity=".14"/><path d="M13 14h18M13 22h18M13 30h18" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="13" cy="14" r="3" fill="#ffb454"/><circle cx="31" cy="22" r="3" fill="#62d6bd"/><circle cx="13" cy="30" r="3" fill="#a99bff"/></svg></span>
+      <span class="brand-copy"><strong>تحدي</strong><small>TA7ADY • كل يوم فرصة جديدة</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <a href="#home" class="nav-link active" data-nav="home">الرئيسية</a>
+      <a href="#games" class="nav-link" data-nav="games">الألعاب</a>
+      <a href="#achievements" class="nav-link" data-nav="achievements">إنجازاتي</a>
+      <a href="#about" class="nav-link" data-nav="about">عن تحدي</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn sound-toggle" id="soundToggle" type="button" aria-label="تشغيل أو كتم الصوت" title="الصوت">♪</button>
+      <button class="profile-chip" id="profileButton" type="button" aria-label="تعديل اسم اللاعب"><span class="avatar" id="avatarLetter">ل</span><span id="playerNameTop">لاعب</span><span class="chevron">⌄</span></button>
+      <button class="mobile-menu-btn" id="mobileMenuButton" type="button" aria-label="فتح القائمة">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav" aria-label="قائمة الهاتف" hidden>
+    <a href="#home" data-nav="home">الرئيسية</a><a href="#games" data-nav="games">الألعاب</a><a href="#achievements" data-nav="achievements">إنجازاتي</a><a href="#about" data-nav="about">عن تحدي</a>
+  </nav>
+
+  <main class="shell">
+    <section id="homeView" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span> التحدي بدأ</div>
+          <h1>جاهز للتحدي؟<br><span>ورّينا شطارتك.</span></h1>
+          <p>ألعاب ذكاء وذاكرة وسرعة، وأسئلة تختبر معلوماتك. اختار تحديك وابدأ فورًا — من غير تحميل ولا حساب.</p>
+          <div class="hero-actions"><a class="primary-btn" href="#games">اختار تحدي <span>←</span></a><button class="text-btn" id="dailyJump" type="button">تحدي النهارده <span>↗</span></button></div>
+          <div class="hero-proof"><div class="proof-avatars"><i>🎯</i><i>🧩</i><i>⚡</i></div><span>تحديات سريعة • لعب فوري • نتيجتك محفوظة عندك</span></div>
+        </div>
+        <div class="hero-art" aria-label="رسمة توضيحية لألعاب متنوعة">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="float-card float-card-one"><span class="float-icon">✳</span><strong>ركّز</strong><small>وخلّي بالك</small></div>
+          <div class="float-card float-card-two"><span class="float-icon">⚡</span><strong>استعد</strong><small>الوقت بيجري</small></div>
+          <div class="game-tile tile-main"><span class="tile-symbol">✦</span><b>يلا نلعب</b><small>جولة جديدة مستنياك</small><span class="tile-arrow">↙</span></div>
+          <div class="mini-die">🎲</div><div class="mini-star">✦</div><div class="mini-ring"></div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="إحصائيات اللاعب">
+        <div class="stat-card"><span class="stat-icon mint">♧</span><div><strong id="statPoints">0</strong><small>نقاطك</small></div></div>
+        <div class="stat-card"><span class="stat-icon violet">▦</span><div><strong id="statPlayed">0</strong><small>جولات لعبتها</small></div></div>
+        <div class="stat-card"><span class="stat-icon orange">♛</span><div><strong id="statBest">—</strong><small>أفضل نتيجة</small></div></div>
+        <div class="stat-card streak-stat"><span class="stat-icon blue">✦</span><div><strong id="statBadges">0</strong><small>إنجازات مفتوحة</small></div></div>
+      </section>
+
+      <section class="section-block" id="gamesSection">
+        <div class="section-heading"><div><span class="kicker">اختار مودك</span><h2>هتبدأ بأي تحدي؟</h2><p>كل تحدي له طعمه. اختار واحد وابدأ المنافسة مع نفسك.</p></div><a href="#games" class="see-all">كل الألعاب <span>←</span></a></div>
+        <div class="filter-row" role="group" aria-label="تصفية الألعاب">
+          <button class="filter-chip active" data-filter="all" type="button">الكل <span>5</span></button>
+          <button class="filter-chip" data-filter="mind" type="button">ذكاء وتركيز</button>
+          <button class="filter-chip" data-filter="speed" type="button">سرعة</button>
+          <button class="filter-chip" data-filter="classic" type="button">كلاسيكيات</button>
+        </div>
+        <div class="games-grid" id="gamesGrid">
+          <article class="game-card" data-game-card="xo" data-category="classic mind"><div class="game-visual visual-xo"><span class="visual-mark x-mark">×</span><span class="visual-mark o-mark">○</span><span class="visual-caption">كلاسيكية<br>بس مش سهلة</span><span class="visual-number">01</span></div><div class="game-info"><div class="game-tags"><span>كلاسيكيات</span><span>شخصين أو كمبيوتر</span></div><h3>إكس أو</h3><p>فكّر خطوتين قدّام، واعمل صف قبل منافسك.</p><button class="play-btn" data-launch="xo" type="button">العب الآن <span>←</span></button></div></article>
+          <article class="game-card" data-game-card="memory" data-category="mind"><div class="game-visual visual-memory"><span class="memory-tiles"><i>✦</i><i>◈</i><i>☀</i><i>?</i></span><span class="visual-caption">ذاكرتك<br>قدّ التحدي؟</span><span class="visual-number">02</span></div><div class="game-info"><div class="game-tags"><span>ذاكرة</span><span>فردي</span></div><h3>اقلب واتذكّر</h3><p>افتح الكروت، افتكر أماكنها، واجمع الأزواج.</p><button class="play-btn" data-launch="memory" type="button">العب الآن <span>←</span></button></div></article>
+          <article class="game-card" data-game-card="reaction" data-category="speed"><div class="game-visual visual-reaction"><span class="bolt">ϟ</span><span class="reaction-target"></span><span class="visual-caption">سرعتك<br>قد إيه؟</span><span class="visual-number">03</span></div><div class="game-info"><div class="game-tags"><span>رد فعل</span><span>فردي</span></div><h3>اضرب في الوقت</h3><p>استنى الإشارة واضغط بأسرع ما تقدر.</p><button class="play-btn" data-launch="reaction" type="button">العب الآن <span>←</span></button></div></article>
+          <article class="game-card" data-game-card="snake" data-category="classic speed"><div class="game-visual visual-snake"><span class="snake-body"><i></i><i></i><i></i><i></i></span><span class="snake-food"></span><span class="visual-caption">كل ما تكبر<br>الموضوع يصعب</span><span class="visual-number">04</span></div><div class="game-info"><div class="game-tags"><span>كلاسيكيات</span><span>فردي</span></div><h3>الثعبان</h3><p>كُل واجمع نقاط، بس خليك بعيد عن الحيطان.</p><button class="play-btn" data-launch="snake" type="button">العب الآن <span>←</span></button></div></article>
+          <article class="game-card" data-game-card="quiz" data-category="mind"><div class="game-visual visual-quiz"><span class="quiz-bubble">؟</span><span class="quiz-orbit">✦</span><span class="visual-caption">معلوماتك<br>في السليم؟</span><span class="visual-number">05</span></div><div class="game-info"><div class="game-tags"><span>معلومات عامة</span><span>فردي</span></div><h3>دماغك حاضرة؟</h3><p>أسئلة متنوعة في الكورة والعلوم والمعلومات العامة.</p><button class="play-btn" data-launch="quiz" type="button">العب الآن <span>←</span></button></div></article>
+        </div>
+        <div class="empty-filter" id="emptyFilter" hidden>مفيش ألعاب في التصنيف ده دلوقتي.</div>
+      </section>
+
+      <section class="daily-banner" id="dailyBanner"><div class="daily-copy"><span class="kicker">كل يوم حاجة جديدة</span><h2>تحدي النهارده مستنيك.</h2><p>جولة قصيرة تختبر تركيزك. سجّل نتيجتك وحاول تكسر رقمك.</p><button class="daily-btn" id="dailyStart" type="button">ابدأ التحدي <span>←</span></button></div><div class="daily-medal"><span>✹</span><small>تحدي<br>اليوم</small></div><div class="daily-pattern" aria-hidden="true">✦　✧　✦</div></section>
+
+      <section class="bottom-note"><span class="note-icon">⌂</span><div><strong>اللعب هنا بسيط وواضح</strong><p>اسمك ونتايجك وإنجازاتك بتتحفظ على نفس الجهاز. بيانات اللعب لا تُرسل إلى خادم الموقع، وقد تتعامل خدمات الإعلانات مع بيانات المتصفح وفق سياسة الخصوصية.</p></div><a href="#about">اعرف أكتر ←</a></section>
+    </section>
+
+    <section id="gamesView" class="view" hidden>
+      <div class="page-head"><button class="back-link" data-back-home type="button">→ الرئيسية</button><span class="kicker">مكتبة اللعب</span><h1>كل الألعاب في مكان واحد.</h1><p>اختار لعبتك وابدأ جولة جديدة.</p></div>
+      <div class="filter-row large-filters"><button class="filter-chip active" data-filter="all" type="button">الكل <span>5</span></button><button class="filter-chip" data-filter="mind" type="button">ذكاء وتركيز</button><button class="filter-chip" data-filter="speed" type="button">سرعة</button><button class="filter-chip" data-filter="classic" type="button">كلاسيكيات</button></div>
+      <div class="games-grid" id="gamesGridAll"></div>
+    </section>
+
+    <section id="gameView" class="view" hidden>
+      <div class="game-topline"><button class="back-link" id="exitGame" type="button">→ رجوع للألعاب</button><div class="game-breadcrumb" id="gameBreadcrumb">الألعاب / —</div></div>
+      <div class="game-stage" id="gameStage" aria-live="polite"></div>
+    </section>
+
+    <section id="achievementsView" class="view" hidden>
+      <div class="page-head"><span class="kicker">كل خطوة ليها تقدير</span><h1>إنجازاتك.</h1><p>كل ما تلعب وتتحسن، هتفتح شارات جديدة.</p></div>
+      <div class="achievement-summary" id="achievementSummary"></div>
+      <div class="achievement-grid" id="achievementGrid"></div>
+    </section>
+
+    <section id="aboutView" class="view" hidden>
+      <div class="page-head"><span class="kicker">أهلًا بيك في تحدي</span><h1>مساحة معمولة<br>علشان تلعب براحتك.</h1><p>ألعاب متصفح خفيفة، من غير تحميل، ومن غير حسابات إجبارية.</p></div>
+      <div class="about-layout"><div class="about-panel"><span class="about-symbol">✳</span><h2>فكرتنا بسيطة.</h2><p>تحدي مكان تفتح فيه لعبة سريعة، تختبر تركيزك، وتنافس نفسك لتحسن نتيجتك في كل مرة. كل الألعاب الموجودة في الإصدار ده مبنية داخل الموقع وتشتغل محليًا في المتصفح.</p><p>مش محتاج تعمل حساب. اسم اللاعب والنتائج والإعدادات بتتخزن على جهازك فقط باستخدام التخزين المحلي للمتصفح.</p></div><div class="about-facts"><div><strong>05</strong><span>ألعاب قابلة للعب</span></div><div><strong>0</strong><span>تسجيلات مطلوبة</span></div><div><strong>∞</strong><span>جولات تقدر تلعبها</span></div></div></div>
+      <div class="faq-block"><span class="kicker">أسئلة سريعة</span><h2>محتاج تعرف إيه؟</h2><details><summary>هل الألعاب مجانية؟</summary><p>نعم، ألعاب الإصدار الحالي مجانية وتعمل مباشرة من المتصفح.</p></details><details><summary>هل لازم أعمل حساب؟</summary><p>لا. تقدر تلعب فورًا. اسمك ونتائجك تتحفظ على نفس المتصفح والجهاز، ومش بتظهر على أجهزة تانية.</p></details><details><summary>هل الموقع بيحتاج إنترنت أثناء اللعب؟</summary><p>بعد تحميل ملفات الموقع، منطق الألعاب نفسه لا يحتاج إلى خدمات أو واجهات برمجية خارجية. لكن فتح الموقع أول مرة يحتاج اتصالًا بالإنترنت.</p></details><details><summary>هل فيه ترتيب عالمي بين اللاعبين؟</summary><p>مش في الإصدار الحالي. جدول النتائج محلي على جهازك فقط؛ الترتيب العالمي يحتاج خادمًا وقاعدة بيانات وحسابات أو آلية تحقق.</p></details></div>
+    </section>
+
+
+
+    <section id="privacyView" class="view" hidden>
+      <div class="page-head"><span class="kicker">بياناتك وخصوصيتك</span><h1>سياسة الخصوصية.</h1><p>آخر تحديث: 16 ديسمبر 2026</p></div>
+      <div class="privacy-content">
+        <section><h2>1. معلومات اللاعب</h2><p>لا يتطلب موقع تحدي إنشاء حساب. اسم اللاعب والنتائج والنقاط والإنجازات وإعدادات الصوت تُحفظ محليًا في متصفحك باستخدام التخزين المحلي (Local Storage)، ولا يرسلها منطق الألعاب إلى خادم الموقع.</p></section>
+        <section><h2>2. ملفات تعريف الارتباط والإعلانات</h2><p>قد يستخدم الموقع Google AdSense لعرض الإعلانات بعد تفعيل الخدمة وموافقة Google على الموقع. قد تستخدم Google وشركاؤها ملفات تعريف الارتباط أو تقنيات مشابهة لعرض الإعلانات وقياس أدائها وتخصيصها وفق إعداداتك والقوانين المطبقة.</p><p>يمكنك مراجعة إعدادات الإعلانات من <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">إعدادات إعلانات Google</a>، والاطلاع على <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">كيفية استخدام Google للمعلومات في الإعلانات</a>.</p></section>
+        <section><h2>3. خدمات الجهات الخارجية</h2><p>عند تشغيل كود الإعلانات، قد يتصل متصفحك بخوادم Google وخدماتها الإعلانية. تخضع هذه المعالجة لسياسات Google وإعدادات الخصوصية والاختيارات التي توفرها لك.</p></section>
+        <section><h2>4. التحكم في بياناتك</h2><p>يمكنك حذف اسم اللاعب والنتائج المحفوظة بمسح بيانات الموقع أو التخزين المحلي من إعدادات المتصفح. قد يؤدي ذلك إلى حذف تقدمك وإنجازاتك المحفوظة على هذا الجهاز.</p></section>
+        <section><h2>5. تحديث السياسة</h2><p>قد نحدّث هذه السياسة عند إضافة ميزات أو خدمات جديدة. ستُنشر أي تعديلات في هذه الصفحة مع تحديث تاريخ المراجعة.</p></section>
+      </div>
+    </section>
+
+    <footer class="footer"><a class="footer-brand" href="#home">تحدي<span>✳</span></a><span>كل يوم فرصة جديدة.</span><div class="footer-links"><a href="#about">عن الموقع</a><a href="#privacy">سياسة الخصوصية</a><a href="#games">الألعاب</a><a href="#achievements">إنجازاتي</a></div><small>© <span id="yearNow"></span> تحدي TA7ADY — صُنع للتحدي.</small></footer>
+  </main>
+
+  <div class="modal-backdrop" id="profileModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profileTitle"><button class="modal-close" id="closeProfile" type="button" aria-label="إغلاق">×</button><span class="kicker">الملف الشخصي</span><h2 id="profileTitle">اسمك في الملعب</h2><p>اختار الاسم اللي يظهر في نتائجك. الاسم بيتحفظ على جهازك فقط.</p><label for="playerNameInput">اسم اللاعب</label><input id="playerNameInput" maxlength="18" autocomplete="nickname" placeholder="اكتب اسمك هنا"><div class="modal-actions"><button class="primary-btn" id="saveProfile" type="button">حفظ الاسم</button><button class="subtle-btn" id="cancelProfile" type="button">إلغاء</button></div></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
